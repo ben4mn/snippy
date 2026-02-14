@@ -1,0 +1,55 @@
+name: Snippy
+options:
+  bundleIdPrefix: com.snippy
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_HARDENED_RUNTIME: true
+
+targets:
+  Snippy:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.snippy.app
+        INFOPLIST_FILE: Sources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sources/Snippy.entitlements
+        PRODUCT_NAME: Snippy
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: true
+        SWIFT_EMIT_LOC_STRINGS: true
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/../Frameworks"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: true
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: com.snippy.app.dev
+          OTHER_CODE_SIGN_FLAGS: >-
+            --requirements "=designated => identifier \"$(PRODUCT_BUNDLE_IDENTIFIER)\""
+
+  SnippyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Snippy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.snippy.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
